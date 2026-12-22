@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Warm editorial neutral scale (remaps slate utilities consistently across all views) */
+  --color-slate-50: #FAF9F6;
+  --color-slate-100: #F4F1EA;
+  --color-slate-200: #E9E5DC;
+  --color-slate-300: #D8D2C5;
+  --color-slate-400: #8B928C;
+  --color-slate-500: #666F69;
+  --color-slate-600: #535D57;
+  --color-slate-700: #3D4A45;
+  --color-slate-800: #2E3B36;
+  --color-slate-900: #26332F;
+  --color-slate-950: #18221F;
+
+  /* Surface & semantic brand tokens */
+  --color-canvas: #FAF9F6;
+  --color-linen: #F4F1EA;
+  --color-surface-warm: #F8F5EF;
+  --color-border-warm: #E9E5DC;
+
+  /* Primary brand: deep teal */
+  --color-teal-brand: #28685D;
+  --color-teal-brand-hover: #20574F;
+  --color-teal-brand-soft: #E8F3EF;
+  --color-teal-brand-border: #C4DDD5;
+
+  /* Module accents */
+  --color-module-analytics: #2C629C;
+  --color-module-analytics-hover: #224E7E;
+  --color-module-analytics-soft: #EDF4FB;
+  --color-module-analytics-border: #C8DCF0;
+
+  --color-module-forecast: #4F46A5;
+  --color-module-forecast-hover: #40388C;
+  --color-module-forecast-soft: #F1F0FB;
+  --color-module-forecast-border: #D5D2F2;
+
+  --color-module-copilot: #744180;
+  --color-module-copilot-hover: #5E3368;
+  --color-module-copilot-soft: #F7F0F9;
+  --color-module-copilot-border: #E3D0E8;
+
+  --color-module-report: #C25E3A;
+  --color-module-report-hover: #A94E2E;
+  --color-module-report-soft: #FDF2EC;
+  --color-module-report-border: #F0D0C1;
+
+  --color-destructive: #B4433E;
+  --color-destructive-hover: #983632;
+  --color-destructive-soft: #FDF0EF;
+
+  /* Kept for legacy compatibility where blue-* utilities exist in data/chart views */
+  --color-brand-50: #E8F3EF;
+  --color-brand-100: #D1E7DF;
+  --color-brand-500: #347C70;
+  --color-brand-600: #28685D;
+  --color-brand-700: #20574F;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #FAF9F6;
+    color: #26332F;
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 2px solid #28685D;
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+
+  tbody tr {
+    transition: background-color 130ms ease;
+  }
+}
+
+.shadow-card {
+  box-shadow: 0 1px 2px 0 rgba(38, 51, 47, 0.04), 0 1px 3px 0 rgba(38, 51, 47, 0.025);
+}
+
+.shadow-card-hover {
+  box-shadow: 0 10px 24px -10px rgba(38, 51, 47, 0.1), 0 4px 10px -4px rgba(38, 51, 47, 0.04);
+}
+
+.shadow-elevated {
+  box-shadow: 0 14px 32px -8px rgba(38, 51, 47, 0.12), 0 6px 14px -6px rgba(38, 51, 47, 0.05);
+}
+
+.card-interactive {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px rgba(38, 51, 47, 0.1), 0 4px 10px -4px rgba(38, 51, 47, 0.04);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 220ms ease-out both;
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .card-interactive,
+  .card-interactive:hover,
+  .animate-fade-in,
+  .animate-fade-in-up {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .animate-pulse,
+  .animate-spin {
+    animation-duration: 0.001ms !important;
+  }
+}

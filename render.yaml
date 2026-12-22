@@ -1,0 +1,40 @@
+services:
+  - type: web
+    name: datamind-iq-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-4-hydrogen
+      - key: LANGSMITH_TRACING
+        value: "false"
+      - key: LANGCHAIN_TRACING_V2
+        value: "false"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
+      - key: MAX_DATASET_ROWS
+        value: "50000"
+      - key: MAX_DATASET_COLUMNS
+        value: "30"
+      - key: MAX_PREVIEW_ROWS
+        value: "100"
+      - key: GEMINI_REQUEST_TIMEOUT_SECONDS
+        value: "35"
+      - key: COPILOT_RATE_LIMIT_PER_MINUTE
+        value: "5"
+      - key: LANGGRAPH_MAX_SPECIALIST_AGENTS
+        value: "3"
+      - key: LANGGRAPH_MAX_TOOL_CALLS
+        value: "8"
+      - key: LANGGRAPH_MAX_GEMINI_CALLS
+        value: "3"
